@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-03
+* **Update**: Added [Preparing to begin](https://channelsintoknowledge.com/2026/12/01/preparing-to-begin/) (2026-12-01) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+* **Update**: Added [Facebook Group Support of the March](https://channelsintoknowledge.com/2026/12/02/facebook-group-support-of-the-march/) (2026-12-02) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+
 ## 2026-12-02
 * **Update**: Added [I’m a teen really scared for my future](https://channelsintoknowledge.com/2026/11/23/im-a-teen-really-scared-for-my-future/) (2026-11-23) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
 * **Update**: Added [Listening for Guidance: An Illustrated Book for Teens](https://channelsintoknowledge.com/2026/11/24/listening-for-guidance-an-illustrated-book-for-teens/) (2026-11-24) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
