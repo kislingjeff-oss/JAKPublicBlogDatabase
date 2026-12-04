@@ -1,5 +1,11 @@
 # Update Log
 
+## 2026-12-04
+* **Update**: Added [Could I walk 100 miles?](https://channelsintoknowledge.com/2026/11/30/could-i-walk-100-miles/) (2026-11-30) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+* **Update**: Added [Preparing to begin](https://channelsintoknowledge.com/2026/12/01/preparing-to-begin/) (2026-12-01) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+* **Update**: Added [Facebook Group Support of the March](https://channelsintoknowledge.com/2026/12/02/facebook-group-support-of-the-march/) (2026-12-02) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+* **Update**: Added [NAZA: an interactive guide](https://channelsintoknowledge.com/2026/12/03/naza-an-interactive-guide/) (2026-12-03) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+
 ## 2026-12-03
 * **Update**: Added [Preparing to begin](https://channelsintoknowledge.com/2026/12/01/preparing-to-begin/) (2026-12-01) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
 * **Update**: Added [Facebook Group Support of the March](https://channelsintoknowledge.com/2026/12/02/facebook-group-support-of-the-march/) (2026-12-02) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
