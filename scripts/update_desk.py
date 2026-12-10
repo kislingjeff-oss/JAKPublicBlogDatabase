@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Add new Channels Into Knowledge posts to the Journal Research Desk.
+"""Add new posts from Jeff's active blogs to the Journal Research Desk.
 
-Run once a day by .github/workflows/update-desk.yml. It reads every post on
-https://channelsintoknowledge.com/ and rebuilds that blog's entries in
-desk/index.html, so new posts are added and edited or deleted posts are
-updated. Posts from the other seven blogs stay exactly as they are.
+Run once a day by .github/workflows/update-desk.yml. For each blog in
+LIVE_BLOGS (Channels Into Knowledge and Autonomous Warfare) it reads every
+post and rebuilds that blog's entries in desk/index.html, so new posts are
+added and edited or deleted posts are updated. A live blog the desk does not
+have yet is added to the list of blogs. Posts from the other blogs stay
+exactly as they are.
 
-When a Channels Into Knowledge post is a copy of an article from another blog,
-the older copy is taken out of the list and linked from the new post under
-"Also published at", so each article still appears once.
+When a new post is a copy of an article from another blog, the older copy is
+taken out of the list and linked from the new post under "Also published at",
+so each article still appears once. A post folded into another this way is
+not brought back on later runs.
 
-Safety: if the blog cannot be read, or it returns far fewer posts than the
-desk already has, nothing is written and the run fails.
+Safety: if a blog cannot be read, or it returns far fewer posts than the
+desk already has for it, that blog's entries are left as they are. If no
+live blog can be read, nothing is written and the run fails.
 
 Run by hand:  python3 scripts/update_desk.py
 Needs:        pip install beautifulsoup4 markdownify
@@ -39,8 +43,17 @@ DESK = os.path.join(ROOT, "desk")
 TEMPLATE = os.path.join(DESK, "template.html")
 OUTPUT = os.path.join(DESK, "index.html")
 
-BLOG_NAME = "Channels Into Knowledge"
-BLOG_SITE = "channelsintoknowledge.com"
+# Blogs read on every run. "about" is used only when the blog is new to the desk.
+LIVE_BLOGS = [
+    {"name": "Channels Into Knowledge", "site": "channelsintoknowledge.com",
+     "slug": "channels-into-knowledge",
+     "about": "The current blog, begun in August 2026. How knowledge travels or is withheld, settler "
+              "colonialism, Native peoples, and the throughlines of Quaker history. Tagline: \u201cBuilding relationships.\u201d"},
+    {"name": "Autonomous Warfare", "site": "autonomous-warfare.com",
+     "slug": "autonomous-warfare",
+     "about": "Begun in December 2026. Autonomous weapons and AI targeting, the documentary NAZA and the "
+              "filmmakers behind it, Gaza, and Quaker views on war today."},
+]
 MIN_SHARE = 0.5          # stop if the blog returns under half the posts the desk has for it
 SAME_TITLE_OVERLAP = 0.6 # share of words in common to call two posts with one title copies
 NEAR_IDENTICAL = 0.9     # share of words in common to call two posts copies whatever the title
@@ -174,24 +187,7 @@ def overlap(a, b):
     return len(a & b) / len(a | b) if a and b else 0.0
 
 
-def main():
-    current = current_data()
-    names = [b["name"] for b in current["blogs"]]
-    if BLOG_NAME not in names:
-        sys.exit(f"Stopped: the desk has no blog named {BLOG_NAME}.")
-    bi = names.index(BLOG_NAME)
-    previous = {e["u"]: e for e in current["posts"] if e["b"] == bi}
-    others = [e for e in current["posts"] if e["b"] != bi]
-
-    try:
-        raw = fetch_wordpress(8, BLOG_SITE)
-    except Exception as e:
-        sys.exit(f"Stopped: could not read {BLOG_NAME} ({e}). The desk was not changed.")
-    if len(raw) < len(previous) * MIN_SHARE:
-        sys.exit(f"Stopped: {BLOG_NAME} returned {len(raw)} posts but the desk has {len(previous)}. "
-                 "The desk was not changed.")
-    print(f"{BLOG_NAME}: {len(raw)} posts", flush=True)
-
+def build_entries(raw, bi, previous):
     fresh = []
     for p in raw:
         if not p["u"] or not p["published"]:
@@ -209,6 +205,35 @@ def main():
                       "ag": age["ag"], "th": age["th"],
                       "s": summarize(text, clean(first_sentence(text))), "w": len(text.split()),
                       "a": list(previous.get(p["u"], {}).get("a", [])), "x": " ".join(sorted(words))})
+    return fresh
+
+
+def update_blog(blogs, posts, live):
+    """Rebuild one live blog's entries. Returns (posts, added, removed, folded) or None if skipped."""
+    names = [b["name"] for b in blogs]
+    if live["name"] not in names:
+        blogs.append({"name": live["name"], "slug": live["slug"], "count": 0, "first": "", "last": "",
+                      "about": live["about"]})
+        names.append(live["name"])
+        print(f"{live['name']}: new blog added to the desk")
+    bi = names.index(live["name"])
+    previous = {e["u"]: e for e in posts if e["b"] == bi}
+    others = [e for e in posts if e["b"] != bi]
+    # Posts already folded into a post on another blog stay folded.
+    folded_away = {u for e in others for u in e.get("a", [])}
+
+    try:
+        raw = fetch_wordpress(bi, live["site"])
+    except Exception as e:
+        print(f"WARNING: could not read {live['name']} ({e}). Its posts were left as they are.")
+        return None
+    if len(raw) < len(previous) * MIN_SHARE:
+        print(f"WARNING: {live['name']} returned {len(raw)} posts but the desk has {len(previous)}. "
+              "Its posts were left as they are.")
+        return None
+    print(f"{live['name']}: {len(raw)} posts", flush=True)
+
+    fresh = [e for e in build_entries(raw, bi, previous) if e["u"] not in folded_away]
 
     # Find older copies on the other blogs and fold them into the new post.
     folded = 0
@@ -229,12 +254,30 @@ def main():
 
     added = [e for e in fresh if e["u"] not in previous]
     removed = [u for u in previous if u not in {e["u"] for e in fresh}]
-    entries = sorted(others + fresh, key=lambda e: (e["d"], e["u"]), reverse=True)
+    return others + fresh, added, removed, folded
 
-    blogs = []
-    for i, b in enumerate(current["blogs"]):
+
+def main():
+    current = current_data()
+    blogs = [dict(b) for b in current["blogs"]]
+    posts = current["posts"]
+    added, removed, folded, read_ok = [], [], 0, 0
+    for live in LIVE_BLOGS:
+        result = update_blog(blogs, posts, live)
+        if result is None:
+            continue
+        read_ok += 1
+        posts, a, r, f = result
+        added += a
+        removed += r
+        folded += f
+    if not read_ok:
+        sys.exit("Stopped: none of the live blogs could be read. The desk was not changed.")
+    entries = sorted(posts, key=lambda e: (e["d"], e["u"]), reverse=True)
+
+    for i, b in enumerate(blogs):
         dates = [e["d"] for e in entries if e["b"] == i]
-        blogs.append(dict(b, count=len(dates), first=min(dates) if dates else "", last=max(dates) if dates else ""))
+        b.update(count=len(dates), first=min(dates) if dates else "", last=max(dates) if dates else "")
 
     data = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "blogs": blogs, "posts": entries}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

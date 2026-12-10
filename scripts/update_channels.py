@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Refresh the blog database with posts from Channels Into Knowledge.
+"""Refresh the blog database with posts from Jeff's active blogs.
 
 What it does, every run:
-  1. Reads every published post from https://channelsintoknowledge.com/
-     through the WordPress REST API.
+  1. Reads every published post from each blog in SITES
+     (https://channelsintoknowledge.com/ and https://autonomous-warfare.com/)
+     through the WordPress REST API. A blog that cannot be read keeps the
+     posts it had on the last run.
   2. Rewrites JAK_New_Writings.js (the "additions" file the catalog page
      loads after JAK_Writings_Data.js) with all of them, newest first.
   3. Regenerates the OKF v0.2 records in blogs/ (one per blog) and
@@ -11,7 +13,7 @@ What it does, every run:
   4. Adds a dated entry to log.md naming any posts that are new since the
      last run.
 
-The output depends only on the blog's content, so a run that finds nothing
+The output depends only on the blogs' content, so a run that finds nothing
 new changes nothing, and the workflow makes no commit.
 
 Standard library only; run from the repository root:
@@ -27,9 +29,12 @@ from datetime import datetime, timezone
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE_URL = "https://channelsintoknowledge.com"
-API = SITE_URL + "/wp-json/wp/v2/posts?per_page=100&page={page}&_embed=wp:term"
-SITE = {"id": 8, "name": "Channels Into Knowledge", "url": SITE_URL}
+API = "https://public-api.wordpress.com/wp/v2/sites/{host}/posts?per_page=100&page={page}&_embed=wp:term&status=publish"
+# Blogs read on every run. Ids 1-7 are the earlier blogs in JAK_Writings_Data.js.
+SITES = [
+    {"id": 8, "name": "Channels Into Knowledge", "url": "https://channelsintoknowledge.com"},
+    {"id": 9, "name": "Autonomous Warfare", "url": "https://autonomous-warfare.com"},
+]
 SKIP_TERMS = {"uncategorized"}
 UPDATER = "process:jak-blog-db-update/1"
 AUTHOR = "human:jkisling"
@@ -44,15 +49,17 @@ BLOG_SLUGS = {
     6: "first-nation-farmer-unity",
     7: "quakers-social-justice-and-revolution",
     8: "channels-into-knowledge",
+    9: "autonomous-warfare",
 }
 
 
 # ---------------------------------------------------------------- fetching
-def fetch_posts():
+def fetch_posts(site):
+    host = site["url"].split("//", 1)[1].rstrip("/")
     posts, page = [], 1
     while True:
         req = urllib.request.Request(
-            API.format(page=page),
+            API.format(host=host, page=page),
             headers={"User-Agent": "JAKPublicBlogDatabase-updater/1"},
         )
         try:
@@ -104,7 +111,7 @@ def html_to_text(s):
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
-def to_record(post):
+def to_record(post, site):
     terms = []
     for group in post.get("_embedded", {}).get("wp:term", []):
         for t in group:
@@ -113,7 +120,7 @@ def to_record(post):
                 terms.append(name)
     text = html_to_text(post["content"]["rendered"])
     return {
-        "s": SITE["id"],
+        "s": site["id"],
         "t": html.unescape(post["title"]["rendered"]).strip(),
         "b": "",
         "u": post["link"],
@@ -136,7 +143,7 @@ def write_additions(records, hidden, also):
     """hidden: URLs of duplicate copies the catalog leaves out.
     also: {kept URL: [[blog id, date, URL], ...]} copies of that post."""
     path = os.path.join(ROOT, "JAK_New_Writings.js")
-    data = {"sites": [SITE], "posts": records, "hide": hidden, "also": also}
+    data = {"sites": SITES, "posts": records, "hide": hidden, "also": also}
     body = "window.JAK_ADDITIONS = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     old = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
     if old != body:
@@ -157,7 +164,8 @@ def blog_summary(base, records, hidden=frozenset()):
     out = {}
     for s in base["sources"]:
         out[s["id"]] = {"name": s["name"], "url": s["url"], "dates": [], "tags": {}, "hidden": 0}
-    out[SITE["id"]] = {"name": SITE["name"], "url": SITE["url"], "dates": [], "tags": {}, "hidden": 0}
+    for s in SITES:
+        out[s["id"]] = {"name": s["name"], "url": s["url"], "dates": [], "tags": {}, "hidden": 0}
     for p in base["posts"]:
         b = out[p["s"]]
         b["dates"].append(p["d"])
@@ -187,6 +195,8 @@ def write_blog_records(summary):
     rows = []
     for sid in sorted(summary, key=lambda k: min(summary[k]["dates"] or ["9999"])):
         b = summary[sid]
+        if not b["dates"]:
+            continue
         slug = BLOG_SLUGS[sid]
         n = len(b["dates"])
         first, last = min(b["dates"]), max(b["dates"])
@@ -255,19 +265,17 @@ def update_log(new_posts):
     path = os.path.join(ROOT, "log.md")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     lines = open(path, encoding="utf-8").read().split("\n") if os.path.exists(path) else ["# Update Log", ""]
-    if len(new_posts) > 10:
-        first = min(p["d"] for p in new_posts)
-        last = max(p["d"] for p in new_posts)
-        entries = [
-            f"* **Update**: Added {len(new_posts)} posts ({first} to {last}) from "
-            f"[Channels Into Knowledge](/blogs/channels-into-knowledge.md)."
-        ]
-    else:
-        entries = [
-            f"* **Update**: Added [{p['t']}]({p['u']}) ({p['d']}) from "
-            f"[Channels Into Knowledge](/blogs/channels-into-knowledge.md)."
-            for p in sorted(new_posts, key=lambda p: p["d"])
-        ]
+    entries = []
+    for site in SITES:
+        mine = [p for p in new_posts if p["s"] == site["id"]]
+        link = f"[{site['name']}](/blogs/{BLOG_SLUGS[site['id']]}.md)"
+        if len(mine) > 10:
+            first = min(p["d"] for p in mine)
+            last = max(p["d"] for p in mine)
+            entries.append(f"* **Update**: Added {len(mine)} posts ({first} to {last}) from {link}.")
+        else:
+            entries += [f"* **Update**: Added [{p['t']}]({p['u']}) ({p['d']}) from {link}."
+                        for p in sorted(mine, key=lambda p: p["d"])]
     heading = f"## {today}"
     if heading in lines:
         i = lines.index(heading) + 1
@@ -291,7 +299,7 @@ def update_log(new_posts):
 # newer blog.
 NEAR_IDENTICAL = 0.90      # share of 6-word phrases in common (Jaccard)
 SAME_TITLE_OVERLAP = 0.60
-BLOG_AGE = {7: 0, 6: 1, 5: 2, 4: 3, 2: 4, 3: 5, 1: 6, 8: 7}  # oldest -> newest
+BLOG_AGE = {7: 0, 6: 1, 5: 2, 4: 3, 2: 4, 3: 5, 1: 6, 8: 7, 9: 8}  # oldest -> newest
 
 
 def _norm_title(t):
@@ -352,13 +360,28 @@ def find_duplicates(posts):
 
 # --------------------------------------------------------------------- main
 def main():
-    posts = fetch_posts()
-    if not posts:
-        sys.exit("No posts returned from Channels Into Knowledge; leaving files untouched.")
-    records = sorted((to_record(p) for p in posts), key=lambda r: (r["d"], r["u"]), reverse=True)
-
     prev_path = os.path.join(ROOT, "JAK_New_Writings.js")
     prev = load_js(prev_path, "JAK_ADDITIONS") if os.path.exists(prev_path) else {"posts": []}
+    records, read_ok = [], 0
+    for site in SITES:
+        try:
+            posts = fetch_posts(site)
+        except Exception as e:
+            posts, err = [], e
+        else:
+            err = "no posts returned"
+        if posts:
+            read_ok += 1
+            records += [to_record(p, site) for p in posts]
+            print(f"{site['name']}: {len(posts)} posts")
+        else:
+            kept = [p for p in prev.get("posts", []) if p.get("s") == site["id"]]
+            records += kept
+            print(f"WARNING: could not read {site['name']} ({err}); kept its {len(kept)} earlier posts.")
+    if not read_ok:
+        sys.exit("No posts returned from any blog; leaving files untouched.")
+    records.sort(key=lambda r: (r["d"], r["u"]), reverse=True)
+
     seen = {p.get("u") for p in prev.get("posts", [])}
     new_posts = [r for r in records if r["u"] not in seen]
 
@@ -368,7 +391,7 @@ def main():
     write_blog_records(blog_summary(base, records, set(hidden)))
     update_log(new_posts)
 
-    print(f"Channels Into Knowledge: {len(records)} posts, {len(new_posts)} new.")
+    print(f"Active blogs: {len(records)} posts, {len(new_posts)} new.")
     print(f"Duplicates across blogs: {len(hidden)} copies left out, {len(also)} posts kept.")
     for r in new_posts[:20]:
         print(f"  + {r['d']}  {r['t']}")

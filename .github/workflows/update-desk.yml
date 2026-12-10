@@ -1,8 +1,8 @@
 name: Update the Journal Research Desk
 
-# Once a day, reads Channels Into Knowledge, adds new posts to desk/index.html
+# Once a day, reads Channels Into Knowledge and Autonomous Warfare, adds new posts to desk/index.html
 # (and updates edited or removed ones), and commits only when something changed.
-# Posts from the other seven blogs are left as they are.
+# Posts from the other blogs are left as they are.
 # GitHub Pages republishes the desk after each commit:
 # https://kislingjeff-oss.github.io/JAKPublicBlogDatabase/desk/
 
@@ -38,7 +38,7 @@ jobs:
       - name: Install tools
         run: pip install beautifulsoup4 markdownify pyyaml
 
-      - name: Add new Channels Into Knowledge posts
+      - name: Add new posts from the active blogs
         run: python3 scripts/update_desk.py
 
       - name: Check OKF v0.2 conformance
