@@ -1,6 +1,7 @@
 # Update Log
 
 ## 2026-12-10
+* **Update**: Added [Epochal Times](https://autonomous-warfare.com/2026/12/10/epochal-times/) (2026-12-10) from [Autonomous Warfare](/blogs/autonomous-warfare.md).
 * **Update**: Added 11 posts (2026-12-04 to 2026-12-09) from [Autonomous Warfare](/blogs/autonomous-warfare.md).
 
 ## 2026-12-06
