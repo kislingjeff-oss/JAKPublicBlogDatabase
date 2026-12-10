@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-10
+* **Update**: Added 11 posts (2026-12-04 to 2026-12-09) from [Autonomous Warfare](/blogs/autonomous-warfare.md).
+
 ## 2026-12-06
 * **Update**: Added [Could I walk 100 miles?](https://channelsintoknowledge.com/2026/11/30/could-i-walk-100-miles/) (2026-11-30) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
 * **Update**: Added [Preparing to begin](https://channelsintoknowledge.com/2026/12/01/preparing-to-begin/) (2026-12-01) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).

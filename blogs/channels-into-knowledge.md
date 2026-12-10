@@ -26,8 +26,8 @@ Blog by Jeff Kisling at <https://channelsintoknowledge.com>.[^blog]
 | | |
 |---|---|
 | Posts published | 79 |
-| Shown in the catalog | 79 |
-| Left out as copies of a newer post on another blog | 0 |
+| Shown in the catalog | 78 |
+| Left out as copies of a newer post on another blog | 1 |
 | First post | 2026-08-07 |
 | Most recent post | 2026-12-03 |
 

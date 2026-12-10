@@ -8,3 +8,4 @@
 * [New Conscientious Objector (NewCO)](new-conscientious-objector.md) - New Conscientious Objector (NewCO), 255 posts from 2025-01-29 to 2026-03-16.
 * [Active Objection](active-objection.md) - Active Objection, 65 posts from 2026-04-07 to 2026-07-16.
 * [Channels Into Knowledge](channels-into-knowledge.md) - Channels Into Knowledge, 79 posts from 2026-08-07 to 2026-12-03.
+* [Autonomous Warfare](autonomous-warfare.md) - Autonomous Warfare, 11 posts from 2026-12-04 to 2026-12-09.
