@@ -38,15 +38,15 @@ Every post is searchable in the [complete catalog](https://kislingjeff-oss.githu
 * channels (44)
 * Quaker (42)
 * writings (30)
+* Withheld, not missing (29)
 * Native people (26)
 * settler colonialism (24)
 * stories (20)
+* Relationship, not study (19)
 * Interactive (17)
 * writing (17)
 * withheld (12)
 * collapse (11)
-* did not reach (11)
-* history (11)
 
 [^blog]: Channels Into Knowledge
 [^catalog]: Jeff Kisling's Journal
