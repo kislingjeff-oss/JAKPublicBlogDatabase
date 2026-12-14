@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-14
+* **Update**: Added [Unintended Early Release](https://channelsintoknowledge.com/2026/12/13/unintended-early-release/) (2026-12-13) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+
 ## 2026-12-12
 * **Update**: Added [The Watershed](https://channelsintoknowledge.com/2026/12/11/the-watershed/) (2026-12-11) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
 
