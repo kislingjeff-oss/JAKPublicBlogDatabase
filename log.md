@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-16
+* **Update**: Added [My eyes looking back](https://channelsintoknowledge.com/2026/12/16/my-eyes-looking-back/) (2026-12-16) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+
 ## 2026-12-14
 * **Update**: Added [Unintended Early Release](https://channelsintoknowledge.com/2026/12/13/unintended-early-release/) (2026-12-13) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
 
