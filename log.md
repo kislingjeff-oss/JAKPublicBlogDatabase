@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-18
+* **Update**: Added [A Minute](https://channelsintoknowledge.com/2026/12/18/a-minute/) (2026-12-18) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+
 ## 2026-12-16
 * **Update**: Added [My eyes looking back](https://channelsintoknowledge.com/2026/12/16/my-eyes-looking-back/) (2026-12-16) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
 
