@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-19
+* **Update**: Added [My writings on Quaker faith](https://channelsintoknowledge.com/2026/12/19/my-writings-on-quaker-faith/) (2026-12-19) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+
 ## 2026-12-18
 * **Update**: Added [A Minute](https://channelsintoknowledge.com/2026/12/18/a-minute/) (2026-12-18) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
 
