@@ -1,18 +1,18 @@
 ---
 type: Blog
 title: "Channels Into Knowledge"
-description: "Channels Into Knowledge, 84 posts from 2026-08-07 to 2026-12-19."
+description: "Channels Into Knowledge, 85 posts from 2026-08-07 to 2026-12-21."
 resource: https://channelsintoknowledge.com
 tags: [blog, writings]
 status: stable
 author: "Jeff Kisling"
-generated: { by: process:jak-blog-db-update/1, at: 2026-12-19T00:00:00Z }
+generated: { by: process:jak-blog-db-update/1, at: 2026-12-21T00:00:00Z }
 sources:
   - id: blog
     resource: https://channelsintoknowledge.com
     title: "Channels Into Knowledge"
     author: human:jkisling
-    last_modified: 2026-12-19T00:00:00Z
+    last_modified: 2026-12-21T00:00:00Z
   - id: catalog
     resource: https://kislingjeff-oss.github.io/JAKPublicBlogDatabase/
     title: "Jeff Kisling's Journal (searchable catalog)"
@@ -25,28 +25,28 @@ Blog by Jeff Kisling at <https://channelsintoknowledge.com>.[^blog]
 
 | | |
 |---|---|
-| Posts published | 84 |
-| Shown in the catalog | 83 |
+| Posts published | 85 |
+| Shown in the catalog | 84 |
 | Left out as copies of a newer post on another blog | 1 |
 | First post | 2026-08-07 |
-| Most recent post | 2026-12-19 |
+| Most recent post | 2026-12-21 |
 
 Every post is searchable in the [complete catalog](https://kislingjeff-oss.github.io/JAKPublicBlogDatabase/).[^catalog]
 
 # Most-used tags
 
 * channels (47)
-* Quaker (46)
-* writings (33)
+* Quaker (47)
+* writings (34)
 * Withheld, not missing (29)
 * Native people (28)
 * settler colonialism (25)
-* Relationship, not study (20)
-* stories (20)
+* Relationship, not study (21)
+* stories (21)
 * Interactive (18)
 * writing (17)
 * did not reach (13)
-* collapse (12)
+* The invitation (13)
 
 [^blog]: Channels Into Knowledge
 [^catalog]: Jeff Kisling's Journal

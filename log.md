@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-22
+* **Update**: Added [There is that of God in you](https://channelsintoknowledge.com/2026/12/21/there-is-that-of-god-in-you/) (2026-12-21) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+
 ## 2026-12-19
 * **Update**: Added [My writings on Quaker faith](https://channelsintoknowledge.com/2026/12/19/my-writings-on-quaker-faith/) (2026-12-19) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
 
