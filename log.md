@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-23
+* **Update**: Added [That of God and Native friends](https://channelsintoknowledge.com/2026/12/23/that-of-god-and-native-friends/) (2026-12-23) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+
 ## 2026-12-22
 * **Update**: Added [I don’t speak for all Quakers](https://channelsintoknowledge.com/2026/12/22/i-dont-speak-for-all-quakers/) (2026-12-22) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
 * **Update**: Added [There is that of God in you](https://channelsintoknowledge.com/2026/12/21/there-is-that-of-god-in-you/) (2026-12-21) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
