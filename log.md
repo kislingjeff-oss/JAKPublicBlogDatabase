@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-30
+* **Update**: Added [Heart soar like a hawk](https://channelsintoknowledge.com/2026/12/30/heart-soar-like-a-hawk/) (2026-12-30) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+
 ## 2026-12-23
 * **Update**: Added [That of God and Native friends](https://channelsintoknowledge.com/2026/12/23/that-of-god-and-native-friends/) (2026-12-23) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
 
