@@ -1,5 +1,8 @@
 # Update Log
 
+## 2027-01-01
+* **Update**: Added [A Stone of Hope](https://channelsintoknowledge.com/2027/01/01/a-stone-of-hope/) (2027-01-01) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
+
 ## 2026-12-30
 * **Update**: Added [Heart soar like a hawk](https://channelsintoknowledge.com/2026/12/30/heart-soar-like-a-hawk/) (2026-12-30) from [Channels Into Knowledge](/blogs/channels-into-knowledge.md).
 
